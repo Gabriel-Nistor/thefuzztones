@@ -5,7 +5,18 @@
     "name": "Andy",
     "photos": [
       "001-01-andy.jpg",
-      "001-02-andy.jpg"
+      "001-02-andy.jpg",
+      "001-03-andy.jpg",
+      "001-04-andy.jpg"
+    ]
+  },
+    {
+    "id": "002",
+    "order": 11,
+    "name": "Gabriel Rotsin",
+    "photos": [
+      "002-01-gabriel-rotsin.jpg",
+      "002-02-gabriel-rotsin.jpg"
     ]
   },
   {
@@ -455,6 +466,16 @@
     "photos": [
       "058-01-unknown-18.jpg"
     ]
+  }  ,
+    {
+    "id": "059",
+    "order": 1,
+    "name": "Elena Mar",
+    "photos": [
+      "059-01-elena-mar.jpg",
+      "059-02-elena-mar.jpg",
+      "059-03-elena-mar.jpg",
+      "059-04-elena-mar.jpg"
+    ]
   }
-
 ]
