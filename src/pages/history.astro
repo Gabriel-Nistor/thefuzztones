@@ -1,5 +1,8 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
+import sixDegrees from '../data/six-degrees.json';
+
+const stories = [...sixDegrees].sort((a, b) => a.number - b.number);
 ---
 
 <MainLayout
@@ -13,22 +16,31 @@ import MainLayout from '../layouts/MainLayout.astro';
       <div class="page-header__rule" aria-hidden="true"></div>
     </header>
 
-    <article class="history-page">
-      <header class="history-page__intro">
-        <header class="history-page__intro">
-          <h2 class="section-title">The Gurus of Garage Grunge</h2>
+    <nav
+      id="history-navigation"
+      class="history-section-nav"
+      aria-label="History sections"
+    >
+      <a href="#band-history" class="history-section-nav__link">
+        History <span aria-hidden="true">↓</span>
+      </a>
+      <a href="#six-degrees" class="history-section-nav__link">
+        Fuzztones' Six Degrees of Kevin Bacon <span aria-hidden="true">↓</span>
+      </a>
+    </nav>
 
-          <figure class="history-page__photo">
-            <img
-              src="/assets/images/history/the-fuzztones-original-lineup.jpg"
-              alt="Archival black-and-white promotional photograph of The Fuzztones"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>THE FUZZTONES — ORIGINAL NYC LINEUP</figcaption>
-          </figure>
-        </header>
-      </header>
+    <article id="band-history" class="history-page" aria-label="Band history">
+      <div class="history-page__intro">
+        <figure class="history-page__photo">
+          <img
+            src="/assets/images/history/the-fuzztones-original-lineup.jpg"
+            alt="Archival black-and-white promotional photograph of The Fuzztones"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>THE FUZZTONES — ORIGINAL NYC LINEUP</figcaption>
+        </figure>
+      </div>
 
       <div class="history-page__copy">
         <p>
@@ -181,5 +193,78 @@ import MainLayout from '../layouts/MainLayout.astro';
         </p>
       </div>
     </article>
+
+    <section
+      id="six-degrees"
+      class="history-six-degrees"
+      aria-labelledby="six-degrees-title"
+    >
+      <h2 id="six-degrees-title" class="history-six-degrees__title">
+        FUZZTONES' "SIX DEGREES OF KEVIN BACON" MOMENTS
+      </h2>
+
+      <div class="history-six-degrees__intro">
+        <p>
+          The parlor game Six Degrees of Kevin Bacon jokingly posits that anyone
+          in the Hollywood film industry can be connected to Kevin Bacon within
+          six links. Bacon's Law, as it's also known, is based on an interview
+          the actor gave in 1994 in which he said had "worked with everybody in
+          Hollywood or someone who's worked with them." It is Rudi’s contention
+          that he’s worked with every Rock ’n’ Roll icon or someone who’s worked
+          with them.
+        </p>
+      </div>
+
+      <p class="history-six-degrees__byline">
+        Stories and recollections by Rudi Protrudi
+      </p>
+
+      <nav
+        id="six-degrees-index"
+        class="history-story-index"
+        aria-label="Six Degrees artist index"
+      >
+        <h3 class="history-story-index__title">Explore the Connections</h3>
+        <ul class="history-story-index__list">
+          {stories.map((story) => (
+            <li>
+              <a href={`#six-degrees-${story.id}`}>{story.title}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="history-stories">
+        {stories.map((story) => (
+          <article
+            id={`six-degrees-${story.id}`}
+            class="history-story"
+            aria-labelledby={`six-degrees-${story.id}-title`}
+          >
+            <h3
+              id={`six-degrees-${story.id}-title`}
+              class="history-story__title"
+            >
+              {story.title}
+            </h3>
+            <div class="history-story__copy">
+              {story.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </div>
+            <a href="#six-degrees-index" class="history-story__back">
+              Back to artist index <span aria-hidden="true">↑</span>
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <a
+        href="#history-navigation"
+        class="history-section-nav__link history-back-link"
+      >
+        Back to sections <span aria-hidden="true">↑</span>
+      </a>
+    </section>
   </main>
 </MainLayout>
