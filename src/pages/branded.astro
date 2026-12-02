@@ -1,0 +1,230 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import branded from '../data/branded.json';
+
+const fans = [...branded].sort((a, b) => a.order - b.order);
+const imagePath = '/assets/images/branded/';
+---
+
+<MainLayout
+  title="Branded | The Fuzztones"
+  description="Branded for life. A gallery of Fuzztones tattoos from devoted fans around the world."
+>
+  <main>
+    <header class="page-header page-header--branded">
+      <span class="page-header__eyebrow">The Fuzztones</span>
+
+      <h1 class="page-title">Branded</h1>
+
+      <div class="page-header__rule" aria-hidden="true"></div>
+    </header>
+
+    <section class="branded-page">
+      <section class="branded-feature" aria-labelledby="branded-feature-title">
+        <h2 id="branded-feature-title" class="branded-feature__title">
+          The Ink That Started It All
+        </h2>
+
+        <p class="branded-feature__subtitle">
+          Inkmeister Jonathan Shaw inscribes the message on Rudi's arm, 1984 New
+          Orleans!
+        </p>
+
+        <div class="branded-feature__gallery">
+          {[1, 2, 3, 4].map((number) => {
+            const photo = `000-0${number}-rudi-branded.jpg`;
+
+            return (
+              <button
+                type="button"
+                class="branded-fan__photo"
+                data-fan-id="000"
+                data-fan-name="Rudi Protrudi"
+                data-photos={JSON.stringify([photo])}
+                aria-label={`View Rudi's tattoo photograph ${number}`}
+              >
+                <img
+                  src={`${imagePath}${photo}`}
+                  alt={`Rudi Protrudi getting tattooed in 1984 - Photo ${number}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            );
+          })}
+        </div>
+      </section>
+      <div class="branded-intro">
+        <h2>Dedicated Fuzztones Fans Who Said It In Blood</h2>
+        <p>
+          Photos of tattoos of The Fuzztones logo and tattoos of Rudi Protrudi's
+          Artwork.
+        </p>
+        <p>
+          Everyone with a Fuzztones tattoo will get free entry at any of The
+          Fuzztones shows, FOR EVER!
+        </p>
+        <p>
+          If you would like to have your photo featured or you want to update
+          some of the photos or identify someone, please contact us!
+        </p>
+        <br />
+        <p>Click on any image for large view.</p>
+      </div>
+
+      <div class="branded-gallery">
+        {fans.map((fan) => (
+          <article class="branded-fan">
+            <button
+              type="button"
+              class="branded-fan__photo"
+              data-fan-id={fan.id}
+              data-fan-name={fan.name}
+              data-photos={JSON.stringify(fan.photos)}
+              aria-label={`View tattoo photos: ${fan.name}`}
+            >
+              <img
+                src={`${imagePath}${fan.photos[0]}`}
+                alt={`Fuzztones tattoo - ${fan.name}`}
+                loading="lazy"
+                decoding="async"
+              />
+
+              {fan.photos.length > 1 && (
+                <span class="branded-fan__count">+{fan.photos.length - 1}</span>
+              )}
+            </button>
+
+            <h3 class="branded-fan__name">{fan.name}</h3>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <dialog class="branded-lightbox" id="branded-lightbox">
+      <button
+        type="button"
+        class="branded-lightbox__close"
+        aria-label="Close gallery"
+        autofocus
+      >
+        &times;
+      </button>
+
+      <div class="branded-lightbox__media">
+        <button
+          type="button"
+          class="branded-lightbox__prev"
+          aria-label="Previous photograph"
+        >
+          &#10094;
+        </button>
+
+        <img class="branded-lightbox__image" alt="" />
+
+        <button
+          type="button"
+          class="branded-lightbox__next"
+          aria-label="Next photograph"
+        >
+          &#10095;
+        </button>
+      </div>
+
+      <div class="branded-lightbox__caption" aria-live="polite">
+        <h3 class="branded-lightbox__name"></h3>
+        <span class="branded-lightbox__counter"></span>
+      </div>
+    </dialog>
+  </main>
+</MainLayout>
+
+<script>
+  const dialog =
+    document.querySelector<HTMLDialogElement>('#branded-lightbox')!;
+
+  const image = dialog.querySelector<HTMLImageElement>(
+    '.branded-lightbox__image',
+  )!;
+
+  const name = dialog.querySelector<HTMLElement>('.branded-lightbox__name')!;
+
+  const counter = dialog.querySelector<HTMLElement>(
+    '.branded-lightbox__counter',
+  )!;
+
+  const prev = dialog.querySelector<HTMLButtonElement>(
+    '.branded-lightbox__prev',
+  )!;
+
+  const next = dialog.querySelector<HTMLButtonElement>(
+    '.branded-lightbox__next',
+  )!;
+
+  const close = dialog.querySelector<HTMLButtonElement>(
+    '.branded-lightbox__close',
+  )!;
+
+  let photos: string[] = [];
+  let currentIndex = 0;
+  let fanName = '';
+
+  function updatePhoto() {
+    image.src = `/assets/images/branded/${photos[currentIndex]}`;
+    image.alt = `Fuzztones tattoo - ${fanName}`;
+
+    name.textContent = fanName;
+    counter.textContent = `${currentIndex + 1} / ${photos.length}`;
+
+    prev.hidden = photos.length <= 1;
+    next.hidden = photos.length <= 1;
+    counter.hidden = photos.length <= 1;
+  }
+
+  function changePhoto(direction: number) {
+    if (photos.length <= 1) return;
+
+    currentIndex = (currentIndex + direction + photos.length) % photos.length;
+
+    updatePhoto();
+  }
+
+  document
+    .querySelectorAll<HTMLButtonElement>('.branded-fan__photo')
+    .forEach((button) => {
+      button.addEventListener('click', () => {
+        photos = JSON.parse(button.dataset.photos || '[]');
+
+        if (!photos.length) return;
+
+        fanName = button.dataset.fanName || 'Unknown';
+        currentIndex = 0;
+
+        updatePhoto();
+        dialog.showModal();
+      });
+    });
+
+  prev.addEventListener('click', () => changePhoto(-1));
+  next.addEventListener('click', () => changePhoto(1));
+
+  close.addEventListener('click', () => dialog.close());
+
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      changePhoto(-1);
+    }
+
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      changePhoto(1);
+    }
+  });
+</script>
