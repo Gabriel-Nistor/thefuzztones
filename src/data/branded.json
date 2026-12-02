@@ -134,7 +134,7 @@
   {
     "id": "017",
     "order": 170,
-    "name": "Frank Lecky",
+    "name": "Frank Leckey",
     "photos": [
       "017-01-frank-lecky.jpg"
     ]
@@ -192,7 +192,8 @@
     "order": 240,
     "name": "Kurt Drixler",
     "photos": [
-      "024-01-kurt-drixler.jpg"
+      "024-01-kurt-drixler.jpg",
+      "024-02-kurt-drixler.jpg"
     ]
   },
   {
@@ -230,7 +231,7 @@
   {
     "id": "029",
     "order": 290,
-    "name": "Olga",
+    "name": "Olga Solans",
     "photos": [
       "029-01-olga.jpg"
     ]
@@ -272,7 +273,8 @@
     "order": 340,
     "name": "Rita",
     "photos": [
-      "034-01-rita.jpg"
+      "034-01-rita.jpg",
+      "034-02-rita.jpg"
     ]
   },
   {
@@ -286,7 +288,7 @@
   {
     "id": "036",
     "order": 360,
-    "name": "Rossela",
+    "name": "Rossela Panduccio",
     "photos": [
       "036-01-rossela.jpg"
     ]
@@ -381,10 +383,10 @@
   },
   {
     "id": "048",
-    "order": 480,
-    "name": "Unknown (08)",
+    "order": 403,
+    "name": "mitch",
     "photos": [
-      "048-01-unknown-08.jpg"
+      "048-01-mitch.jpg"
     ]
   },
   {
@@ -397,10 +399,10 @@
   },
   {
     "id": "050",
-    "order": 500,
-    "name": "Unknown (10)",
+    "order": 404,
+    "name": "John Manion",
     "photos": [
-      "050-01-unknown-10.jpg"
+      "050-01-john-manion.jpg"
     ]
   },
   {
@@ -413,10 +415,10 @@
   },
   {
     "id": "052",
-    "order": 520,
-    "name": "Unknown (12)",
+    "order": 401,
+    "name": "Paul",
     "photos": [
-      "052-01-unknown-12.jpg"
+      "052-01-paul.jpg"
     ]
   },
   {
@@ -476,6 +478,14 @@
       "059-02-elena-mar.jpg",
       "059-03-elena-mar.jpg",
       "059-04-elena-mar.jpg"
+    ]
+  }  ,
+    {
+    "id": "060",
+    "order": 402,
+    "name": "Mickey",
+    "photos": [
+    "060-01-mickey.jpg"
     ]
   }
 ]
