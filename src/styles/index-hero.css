@@ -71,7 +71,7 @@
   object-position: center;
   background: var(--color-bg);
   opacity: 0;
-  animation: hero-lineup-crossfade 14s linear infinite;
+  animation: hero-lineup-crossfade 18s linear infinite;
 }
 
 /* The original photo determines the desktop slideshow height. */
@@ -94,12 +94,17 @@
 .hero__slideshow .hero__image:nth-child(5) {
   animation-delay: 7.4s;
 }
-
 .hero__slideshow .hero__image:nth-child(6) {
   animation-delay: 9.4s;
 }
 .hero__slideshow .hero__image:nth-child(7) {
   animation-delay: 11.4s;
+}
+.hero__slideshow .hero__image:nth-child(8) {
+  animation-delay: 13.4s;
+}
+.hero__slideshow .hero__image:nth-child(9) {
+  animation-delay: 15.4s;
 }
 
 /* Six photos, two seconds per photo, 0.6-second overlapping fades.
@@ -109,17 +114,17 @@
     opacity: 0;
     z-index: 2;
   }
-  4.285714% {
+  3.333333% {
     opacity: 1;
     z-index: 2;
     animation-timing-function: step-end;
   }
-  14.285714% {
+  11.111111% {
     opacity: 1;
     z-index: 1;
     animation-timing-function: step-end;
   }
-  18.571429%,
+  14.444444%,
   100% {
     opacity: 0;
     z-index: 0;
