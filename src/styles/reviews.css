@@ -1,0 +1,236 @@
+/* =========================================================
+   REVIEWS PAGE
+   ========================================================= */
+
+.page-header--reviews .page-title {
+  font-size: clamp(3.8rem, 8vw, 7rem);
+}
+
+.page-header--reviews .page-header__rule::before {
+  display: none;
+}
+
+.reviews-page {
+  width: min(calc(100% - 3rem), var(--container-width));
+  margin-inline: auto;
+  padding-bottom: clamp(5rem, 9vw, 8rem);
+}
+
+/* =========================================================
+   INTERNAL NAVIGATION
+   ========================================================= */
+
+.reviews-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 4rem;
+  scroll-margin-top: 8rem;
+}
+
+.reviews-nav__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85rem 1.25rem;
+
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.reviews-nav__link:hover,
+.reviews-nav__link:focus-visible {
+  color: var(--color-fuzz-green);
+  border-color: var(--color-fuzz-green);
+}
+
+/* =========================================================
+   REVIEW CATEGORIES
+   ========================================================= */
+
+.reviews-section {
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+  scroll-margin-top: 8rem;
+}
+
+.reviews-section:last-child {
+  margin-bottom: 0;
+}
+
+.reviews-section__title {
+  margin: 0 0 1.5rem;
+
+  font-family: var(--font-brand);
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: normal;
+  line-height: 1;
+
+  color: var(--color-fuzz-green);
+  text-transform: uppercase;
+}
+
+.reviews-section__empty {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* =========================================================
+   INDIVIDUAL REVIEWS
+   ========================================================= */
+
+.review-item {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--color-border);
+  scroll-margin-top: 8rem;
+}
+
+/* DATE */
+
+.review-item__date {
+  display: block;
+  margin-bottom: 0.4rem;
+
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* TITLE */
+
+.review-item__title {
+  margin: 0 0 0.5rem;
+
+  font-family: var(--font-brand);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: normal;
+  line-height: 1;
+
+  color: var(--color-text);
+  text-transform: uppercase;
+}
+
+/* VENUE */
+
+.review-item__venue {
+  margin: 0 0 0.5rem;
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+/* PUBLICATION, AUTHOR AND LANGUAGE */
+
+.review-item__details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.review-item__publication {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.review-item__language {
+  font-style: italic;
+}
+
+/* REVIEW LINK */
+
+.review-item__link {
+  display: inline-block;
+  margin-top: 1rem;
+
+  font-family: var(--font-brand);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: normal;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+
+  color: var(--color-fuzz-green);
+  text-transform: uppercase;
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.review-item__link:hover,
+.review-item__link:focus-visible {
+  color: var(--color-text);
+  transform: translateX(5px);
+}
+
+/* BACK TO CATEGORIES */
+
+.reviews-section__back {
+  display: block;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+
+  color: var(--color-fuzz-green);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: right;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.reviews-section__back:hover,
+.reviews-section__back:focus-visible {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 800px) {
+  .reviews-page {
+    width: min(calc(100% - 2rem), var(--container-width));
+    padding-bottom: 4rem;
+  }
+
+  .reviews-nav {
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .reviews-nav__link {
+    padding: 0.7rem 0.9rem;
+    font-size: 0.75rem;
+  }
+
+  .review-item {
+    padding: 1.25rem 0;
+  }
+
+  .review-item__details {
+    font-size: 0.85rem;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-nav__link {
+    transition: none;
+  }
+}

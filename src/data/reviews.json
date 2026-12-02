@@ -1,0 +1,43 @@
+[
+  {
+    "id": "review-001",
+    "category": "live",
+    "date": "2026-11-27",
+    "title": "Live in Oviedo",
+    "venue": "Sala Gong Galaxy Club",
+    "publication": "Ruta 66",
+    "author": "Raquel M. Sellés",
+    "language": "Spanish",
+    "url": "https://www.ruta66.es/2026/11/vivos/the-fuzztones-sala-gong-galaxy-club-oviedo/"
+  },
+  {
+    "id": "review-002",
+    "category": "dvd",
+    "date": "2026-11-10",
+    "title": "The Fuzztones vs The World",
+    "publication": "The Music Mole",
+    "author": "",
+    "language": "",
+    "url": "https://www.themusicmole.com/post/the-fuzztones-2"
+  },
+  {
+    "id": "review-003",
+    "category": "album",
+    "date": "2026-11-06",
+    "title": "Just Once",
+    "publication": "The Spill Magazine",
+    "author": "Aaron Badgley",
+    "language": "",
+    "url": "https://spillmagazine.com/spill-album-review-the-fuzztones-just-once/"
+  },
+  {
+    "id": "review-004",
+    "category": "album",
+    "date": "",
+    "title": "Just Once",
+    "publication": "Vinyl Report",
+    "author": "",
+    "language": "",
+    "url": "https://vinyl.report/en/explore/chroniques/the-fuzztones-just-once-501883"
+  }
+]

@@ -1,0 +1,124 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import reviews from '../data/reviews.json';
+
+const categories = [
+  { id: 'album', title: 'Album Reviews' },
+  { id: 'dvd', title: 'Movie / DVD Reviews' },
+  { id: 'live', title: 'Live Show Reviews' },
+];
+
+const sortedReviews = [...reviews].sort((a, b) => b.date.localeCompare(a.date));
+
+function formatDate(date: string) {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+---
+
+<MainLayout
+  title="Reviews | The Fuzztones"
+  description="Explore reviews of The Fuzztones albums, movies, DVDs and live performances from around the world."
+>
+  <main>
+    <header class="page-header page-header--reviews">
+      <span class="page-header__eyebrow">The Fuzztones</span>
+      <h1 class="page-title">Reviews</h1>
+      <div class="page-header__rule" aria-hidden="true"></div>
+    </header>
+
+    <div class="reviews-page">
+      <!-- INTERNAL NAVIGATION -->
+
+      <nav
+        id="reviews-navigation"
+        class="reviews-nav"
+        aria-label="Review categories"
+      >
+        {categories.map((category) => (
+          <a href={`#${category.id}-reviews`} class="reviews-nav__link">
+            {category.title} ↓
+          </a>
+        ))}
+      </nav>
+
+      <!-- REVIEW CATEGORIES -->
+
+      {categories.map((category) => {
+        const categoryReviews = sortedReviews.filter(
+          (review) => review.category === category.id,
+        );
+
+        return (
+          <section
+            id={`${category.id}-reviews`}
+            class="reviews-section"
+            aria-labelledby={`${category.id}-title`}
+          >
+            <h2 id={`${category.id}-title`} class="reviews-section__title">
+              {category.title}
+            </h2>
+
+            {categoryReviews.length === 0 && (
+              <p class="reviews-section__empty">Reviews coming soon...</p>
+            )}
+
+            {categoryReviews.map((review) => (
+              <article id={review.id} class="review-item">
+                {review.date && (
+                  <time class="review-item__date" datetime={review.date}>
+                    {formatDate(review.date)}
+                  </time>
+                )}
+                <h3 class="review-item__title">{review.title}</h3>
+
+                {'venue' in review && review.venue && (
+                  <p class="review-item__venue">{review.venue}</p>
+                )}
+
+                <div class="review-item__details">
+                  {review.publication && (
+                    <span class="review-item__publication">
+                      {review.publication}
+                    </span>
+                  )}
+
+                  {review.author && (
+                    <span class="review-item__author">By {review.author}</span>
+                  )}
+
+                  {review.language && (
+                    <span class="review-item__language">
+                      {review.language === 'English'
+                        ? 'English'
+                        : `${review.language} only`}
+                    </span>
+                  )}
+                </div>
+
+                {review.url && (
+                  <a
+                    href={review.url}
+                    class="review-item__link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Read the review →
+                  </a>
+                )}
+              </article>
+            ))}
+
+            <a href="#reviews-navigation" class="reviews-section__back">
+              Back to categories ↑
+            </a>
+          </section>
+        );
+      })}
+    </div>
+  </main>
+</MainLayout>
