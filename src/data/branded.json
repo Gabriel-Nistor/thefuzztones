@@ -214,10 +214,11 @@
   },
   {
     "id": "027",
-    "order": 270,
+    "order": 15,
     "name": "Massimiliano Cordovado",
     "photos": [
-      "027-01-massimiliano-cordovado.jpg"
+      "027-01-massimiliano-cordovado.jpg",
+      "027-02-massimiliano-cordovado.jpg"
     ]
   },
   {
@@ -486,6 +487,31 @@
     "name": "Mickey",
     "photos": [
     "060-01-mickey.jpg"
+    ]
+  } ,
+    {
+    "id": "061",
+    "order": 13,
+    "name": "Vasso",
+    "photos": [
+    "061-01-vasso.jpg"
+    ]
+  },
+    {
+    "id": "062",
+    "order": 14,
+    "name": "Joao",
+    "photos": [
+    "062-01-joao.jpg"
+    ]
+  },
+  {
+    "id": "063",
+    "order": 12,
+    "name": "Mark Tibax",
+    "photos": [
+      "063-01-marc-tibax.jpg",
+      "063-02-marc-tibax.jpg"
     ]
   }
 ]
