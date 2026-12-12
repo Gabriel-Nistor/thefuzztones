@@ -120,12 +120,18 @@
   text-transform: uppercase;
 }
 
-/* VENUE */
+/* VENUE AND SHOW DATE */
 
 .review-item__venue {
   margin: 0 0 0.5rem;
   color: var(--color-text);
   font-size: 1rem;
+}
+
+.review-item__event-date {
+  margin: 0 0 0.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
 }
 
 /* PUBLICATION, AUTHOR AND LANGUAGE */
@@ -150,7 +156,7 @@
   font-style: italic;
 }
 
-/* REVIEW LINK */
+/* REVIEW LINK AND EXPANDABLE TEXT TOGGLE */
 
 .review-item__link {
   display: inline-block;
@@ -175,6 +181,44 @@
 .review-item__link:focus-visible {
   color: var(--color-text);
   transform: translateX(5px);
+}
+
+/* EXPANDABLE FULL-TEXT REVIEWS */
+
+.review-item__toggle {
+  cursor: pointer;
+  list-style: none;
+}
+
+.review-item__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.review-item__toggle-close,
+.review-item__text[open] .review-item__toggle-open {
+  display: none;
+}
+
+.review-item__text[open] .review-item__toggle-close {
+  display: inline;
+}
+
+.review-item__body {
+  max-width: 55rem;
+  margin-top: 1.25rem;
+  color: var(--color-text);
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.review-item__body p {
+  margin: 0 0 1rem;
+  white-space: pre-line;
+}
+
+.review-item__body p:last-child {
+  margin-bottom: 0;
 }
 
 /* BACK TO CATEGORIES */
@@ -230,7 +274,13 @@
 /* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
-  .reviews-nav__link {
+  .reviews-nav__link,
+  .review-item__link {
     transition: none;
+  }
+
+  .review-item__link:hover,
+  .review-item__link:focus-visible {
+    transform: none;
   }
 }

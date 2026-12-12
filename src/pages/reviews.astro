@@ -8,7 +8,27 @@ const categories = [
   { id: 'live', title: 'Live Show Reviews' },
 ];
 
-const sortedReviews = [...reviews].sort((a, b) => b.date.localeCompare(a.date));
+interface Review {
+  id: string;
+  category: string;
+  date: string;
+  title: string;
+  publication: string;
+  author: string;
+  language: string;
+  url: string;
+  venue?: string;
+  eventDate?: string;
+  credit?: string;
+  kind?: string;
+  textLanguage?: string;
+  paragraphs?: string[];
+  sourceImageUrls?: string[];
+}
+
+const sortedReviews: Review[] = [...reviews].sort((a, b) =>
+  b.date.localeCompare(a.date),
+);
 
 function formatDate(date: string) {
   return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
@@ -71,13 +91,19 @@ function formatDate(date: string) {
               <article id={review.id} class="review-item">
                 {review.date && (
                   <time class="review-item__date" datetime={review.date}>
-                    {formatDate(review.date)}
+                    {review.eventDate ? 'Published ' : ''}{formatDate(review.date)}
                   </time>
                 )}
                 <h3 class="review-item__title">{review.title}</h3>
 
-                {'venue' in review && review.venue && (
+                {review.venue && (
                   <p class="review-item__venue">{review.venue}</p>
+                )}
+
+                {review.eventDate && (
+                  <p class="review-item__event-date">
+                    Show date: <time datetime={review.eventDate}>{formatDate(review.eventDate)}</time>
+                  </p>
                 )}
 
                 <div class="review-item__details">
@@ -87,20 +113,27 @@ function formatDate(date: string) {
                     </span>
                   )}
 
-                  {review.author && (
-                    <span class="review-item__author">By {review.author}</span>
+                  {(review.credit || review.author) && (
+                    <span class="review-item__author">
+                      {review.credit || `By ${review.author}`}
+                    </span>
                   )}
 
-                  {review.language && (
+                  {review.kind && (
+                    <span class="review-item__kind">{review.kind}</span>
+                  )}
+
+                  {review.language && review.language !== 'English' && (
                     <span class="review-item__language">
-                      {review.language === 'English'
-                        ? 'English'
+                      {!review.url && review.textLanguage === 'English'
+                        ? `${review.language} original — English translation`
                         : `${review.language} only`}
                     </span>
                   )}
                 </div>
 
-                {review.url && (
+                {/* External links take priority over stored review text. */}
+                {review.url ? (
                   <a
                     href={review.url}
                     class="review-item__link"
@@ -109,7 +142,19 @@ function formatDate(date: string) {
                   >
                     Read the review →
                   </a>
-                )}
+                ) : review.paragraphs?.length ? (
+                  <details class="review-item__text">
+                    <summary class="review-item__link review-item__toggle">
+                      <span class="review-item__toggle-open">Read the review ↓</span>
+                      <span class="review-item__toggle-close">Close the review ↑</span>
+                    </summary>
+                    <div class="review-item__body">
+                      {review.paragraphs.map((paragraph) => (
+                        <p>{paragraph}</p>
+                      ))}
+                    </div>
+                  </details>
+                ) : null}
               </article>
             ))}
 
